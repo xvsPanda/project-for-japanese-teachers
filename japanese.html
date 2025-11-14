@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Japanese Teachers - Double Trouble</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f2f2f2;
+      min-height: 100vh;
+      color: #000;
+      font-size: 18px;
+    }
+
+    nav {
+      width: 100%;
+      background-color: white;
+      display: flex;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      padding: 14px 0;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav-inner {
+      width: 100%;
+      max-width: 900px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .logo {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid #b40000;
+      background: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .logo img { width: 100%; height: 100%; object-fit: cover; }
+
+    .team-name {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 26px;
+      font-weight: 700;
+      color: #b40000;
+    }
+
+    .main-layout {
+      display: flex;
+      flex: 1;
+    }
+
+    .sidebar {
+      width: 260px;
+      background-color: white;
+      padding: 20px 0;
+      border-right: 3px solid #b40000;
+      box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+    }
+
+    .sidebar-header {
+      padding: 0 24px 20px;
+      font-size: 20px;
+      font-weight: 700;
+      color: #b40000;
+    }
+
+    .sidebar-menu { display: flex; flex-direction: column; }
+
+    .sidebar-item {
+      padding: 14px 24px;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      color: #000;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      transition: .2s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sidebar-item:hover {
+      background-color: rgba(180,0,0,0.15);
+      color: #b40000;
+    }
+
+    .sidebar-item.active {
+      background-color: rgba(180,0,0,0.25);
+      color: #b40000;
+    }
+
+    .content { flex: 1; padding: 40px; }
+
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .button-row {
+      display: flex;
+      gap: 12px;
+      padding: 12px;
+      background: white;
+      border-radius: 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      margin-bottom: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .char-btn {
+      width: 60px;
+      height: 60px;
+      border: 2px solid #b40000;
+      background: #f7f7f7;
+      border-radius: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 26px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .char-btn:hover { transform: translateY(-3px); background: #e6e6e6; }
+
+    #gifDisplay { text-align: center; margin-top: 40px; }
+    #strokeGif {
+      max-width: 250px;
+      border-radius: 10px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <div class="logo"><img src="https://mobile.zangia.mn/l/f/3/FS-HA7PU9S-T59O9PX-CXXLAB1-DL.jpg"></div>
+      <div class="team-name">Double Trouble</div>
+      <div class="logo"><img src="Untitled design.png"></div>
+    </div>
+  </nav>
+
+  <div class="main-layout">
+
+    <aside class="sidebar">
+      <div class="sidebar-header">LESSONS</div>
+
+      <div class="sidebar-menu">
+        <div class="sidebar-item active" onclick="showSection('home')">🏠 Home</div>
+        <div class="sidebar-item" onclick="showSection('hiragana')">あ Hiragana</div>
+        <div class="sidebar-item" onclick="showSection('katakana')">カ Katakana</div>
+        <div class="sidebar-item" onclick="showSection('kanji')">漢 Kanji</div>
+      </div>
+    </aside>
+
+    <div class="content">
+
+      <!-- HOME -->
+      <div id="home" class="section active">
+        <h2>ようこそ！</h2>
+        <p>Welcome to Website Made By Students</p>
+      </div>
+
+      <!-- HIRAGANA -->
+      <div id="hiragana" class="section">
+
+        <!-- A ROW -->
+        <div class="button-row">
+          <div class="char-btn">あ</div><div class="char-btn">い</div><div class="char-btn">う</div><div class="char-btn">え</div><div class="char-btn">お</div>
+        </div>
+
+        <!-- KA -->
+        <div class="button-row">
+          <div class="char-btn">か</div><div class="char-btn">き</div><div class="char-btn">く</div><div class="char-btn">け</div><div class="char-btn">こ</div>
+        </div>
+
+        <!-- SA -->
+        <div class="button-row">
+          <div class="char-btn">さ</div><div class="char-btn">し</div><div class="char-btn">す</div><div class="char-btn">せ</div><div class="char-btn">そ</div>
+        </div>
+
+        <!-- TA -->
+        <div class="button-row">
+          <div class="char-btn">た</div><div class="char-btn">ち</div><div class="char-btn">つ</div><div class="char-btn">て</div><div class="char-btn">と</div>
+        </div>
+
+        <!-- NA -->
+        <div class="button-row">
+          <div class="char-btn">な</div><div class="char-btn">に</div><div class="char-btn">ぬ</div><div class="char-btn">ね</div><div class="char-btn">の</div>
+        </div>
+
+        <!-- HA -->
+        <div class="button-row">
+          <div class="char-btn">は</div><div class="char-btn">ひ</div><div class="char-btn">ふ</div><div class="char-btn">へ</div><div class="char-btn">ほ</div>
+        </div>
+
+        <!-- MA -->
+        <div class="button-row">
+          <div class="char-btn">ま</div><div class="char-btn">み</div><div class="char-btn">む</div><div class="char-btn">め</div><div class="char-btn">も</div>
+        </div>
+
+        <!-- YA -->
+        <div class="button-row">
+          <div class="char-btn">や</div><div class="char-btn">ゆ</div><div class="char-btn">よ</div>
+        </div>
+
+        <!-- RA -->
+        <div class="button-row">
+          <div class="char-btn">ら</div><div class="char-btn">り</div><div class="char-btn">る</div><div class="char-btn">れ</div><div class="char-btn">ろ</div>
+        </div>
+
+        <!-- WA + N -->
+        <div class="button-row">
+          <div class="char-btn">わ</div><div class="char-btn">を</div><div class="char-btn">ん</div>
+        </div>
+
+        <div id="gifDisplay">
+          <img id="strokeGif" src="">
+        </div>
+
+      </div>
+
+      <!-- KATAKANA -->
+      <div id="katakana" class="section">
+
+        <!-- A ROW -->
+        <div class="button-row">
+          <div class="char-btn">ア</div><div class="char-btn">イ</div><div class="char-btn">ウ</div><div class="char-btn">エ</div><div class="char-btn">オ</div>
+        </div>
+
+        <!-- KA -->
+        <div class="button-row">
+          <div class="char-btn">カ</div><div class="char-btn">キ</div><div class="char-btn">ク</div><div class="char-btn">ケ</div><div class="char-btn">コ</div>
+        </div>
+
+        <!-- SA -->
+        <div class="button-row">
+          <div class="char-btn">サ</div><div class="char-btn">シ</div><div class="char-btn">ス</div><div class="char-btn">セ</div><div class="char-btn">ソ</div>
+        </div>
+
+        <!-- TA -->
+        <div class="button-row">
+          <div class="char-btn">タ</div><div class="char-btn">チ</div><div class="char-btn">ツ</div><div class="char-btn">テ</div><div class="char-btn">ト</div>
+        </div>
+
+        <!-- NA -->
+        <div class="button-row">
+          <div class="char-btn">ナ</div><div class="char-btn">ニ</div><div class="char-btn">ヌ</div><div class="char-btn">ネ</div><div class="char-btn">ノ</div>
+        </div>
+
+        <!-- HA -->
+        <div class="button-row">
+          <div class="char-btn">ハ</div><div class="char-btn">ヒ</div><div class="char-btn">フ</div><div class="char-btn">ヘ</div><div class="char-btn">ホ</div>
+        </div>
+
+        <!-- MA -->
+        <div class="button-row">
+          <div class="char-btn">マ</div><div class="char-btn">ミ</div><div class="char-btn">ム</div><div class="char-btn">メ</div><div class="char-btn">モ</div>
+        </div>
+
+        <!-- YA -->
+        <div class="button-row">
+          <div class="char-btn">ヤ</div><div class="char-btn">ユ</div><div class="char-btn">ヨ</div>
+        </div>
+
+        <!-- RA -->
+        <div class="button-row">
+          <div class="char-btn">ラ</div><div class="char-btn">リ</div><div class="char-btn">ル</div><div class="char-btn">レ</div><div class="char-btn">ロ</div>
+        </div>
+
+        <!-- WA + N -->
+        <div class="button-row">
+          <div class="char-btn">ワ</div><div class="char-btn">ヲ</div><div class="char-btn">ン</div>
+        </div>
+
+        <div id="gifDisplay">
+          <img id="strokeGifKatakana" src="">
+        </div>
+
+      </div>
+
+      <!-- KANJI -->
+      <div id="kanji" class="section">
+        <h2 style="color:#b40000; margin-bottom:20px;">Kanji Section</h2>
+
+        <p>This is a placeholder. Tell me what style you want:</p>
+        <ul>
+          <li>Basic N5 kanji</li>
+          <li>Popup stroke order</li>
+          <li>Grammar-use kanji</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+<script>
+function showSection(section) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(section).classList.add('active');
+
+  document.querySelectorAll('.sidebar-item').forEach(i => i.classList.remove('active'));
+  event.target.classList.add('active');
+}
+
+// Hiragana clicks
+document.querySelectorAll('#hiragana .char-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const char = btn.textContent.trim();
+    const gif = document.getElementById('strokeGif');
+    const audio = new Audio(`audio/${char}.mp3`);
+
+    gif.src = `hiragana/gif/150x150/${char}.gif`;
+    gif.style.display = 'block';
+
+    audio.play().catch(() => console.log("Audio missing:", char));
+  });
+});
+
+// Katakana clicks
+document.querySelectorAll('#katakana .char-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const char = btn.textContent.trim();
+    const gif = document.getElementById('strokeGifKatakana');
+    const audio = new Audio(`audio/${char}.mp3`);
+
+    gif.src = `katakana/gif/150x150/${char}.gif`;
+    gif.style.display = 'block';
+
+    audio.play().catch(() => console.log("Audio missing:", char));
+  });
+});
+</script>
+
+</body>
+</html>
